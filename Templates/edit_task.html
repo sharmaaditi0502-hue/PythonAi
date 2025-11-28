@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+</head>
+<body>
+    <h1>Edit Task</h1>
+    <form method="POST">
+        <label>Title:</label><br>
+        <input type="text" name="title" value="{{ task.title }}" required><br><br>
+        <label>Description:</label><br>
+        <textarea name="description">{{ task.description }}</textarea><br><br>
+        <label>Status:</label><br>
+        <select name="status">
+            <option value="Pending" {% if task.status == 'Pending' %}selected{% endif %}>Pending</option>
+            <option value="Completed" {% if task.status == 'Completed' %}selected{% endif %}>Completed</option>
+        </select><br><br>
+        <input type="submit" value="Update Task">
+    </form>
+    {% if ai_suggestion %}
+    <h3>AI Suggestion:</h3>
+    <p>{{ ai_suggestion }}</p>
+    {% endif %}
+    <br>
+    <a href="{{ url_for('index') }}">Back to Task List</a>
+</body>
+</html>
